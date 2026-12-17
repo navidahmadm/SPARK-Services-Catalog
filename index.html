@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071426" />
+  <meta name="description" content="Explore 240 remote business, technology, administrative, and digital services from SPARK Software House." />
+  <title>SPARK Software House | Remote Services Catalog</title>
+  <style>
+    :root {
+      --navy: #071426;
+      --navy-2: #0b1d35;
+      --navy-3: #102744;
+      --blue: #2388ff;
+      --cyan: #39d5f6;
+      --gold: #ffb547;
+      --ink: #15263b;
+      --muted: #65758a;
+      --line: #e5edf5;
+      --paper: #f5f8fc;
+      --white: #ffffff;
+      --shadow: 0 18px 48px rgba(8, 30, 58, .10);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      height: 76px; display: flex; align-items: center; position: sticky; top: 0; z-index: 20;
+      background: rgba(7, 20, 38, .94); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; color:white; min-width:0; }
+    .brand svg { width:45px; height:45px; flex:none; }
+    .brand-name { font-size:17px; font-weight:850; letter-spacing:1.9px; line-height:1.1; }
+    .brand-sub { color:#a9bdd2; font-size:9px; letter-spacing:2px; margin-top:5px; font-weight:700; }
+    .nav-links { display:flex; align-items:center; gap:26px; color:#d7e4f2; font-size:13px; font-weight:650; }
+    .nav-links a:hover { color:var(--cyan); }
+    .nav-cta { padding:10px 16px; border-radius:999px; color:#061629; background:linear-gradient(110deg,var(--cyan),#75e8ff); font-weight:800; }
+    .hero {
+      color:white; overflow:hidden; position:relative;
+      background: radial-gradient(ellipse at 82% 12%, rgba(35,136,255,.25), transparent 35%),
+                  radial-gradient(ellipse at 5% 100%, rgba(57,213,246,.13), transparent 34%),
+                  linear-gradient(135deg,#071426 0%,#0b1e37 58%,#102a4a 100%);
+      padding:88px 0 76px;
+    }
+    .hero:before, .hero:after { content:""; position:absolute; border:1px solid rgba(94,190,255,.13); border-radius:50%; pointer-events:none; }
+    .hero:before { width:520px;height:520px;right:-180px;top:-280px; }
+    .hero:after { width:360px;height:360px;right:-95px;top:-200px; }
+    .hero-grid { display:grid; grid-template-columns:1.25fr .75fr; align-items:center; gap:50px; position:relative; z-index:1; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; border:1px solid rgba(99,204,255,.28); color:#aeeeff; background:rgba(32,139,220,.10); border-radius:999px; padding:7px 13px; font-size:11px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; }
+    .eyebrow-dot { width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 13px var(--cyan); }
+    h1 { margin:22px 0 17px; font-size:clamp(40px,6vw,68px); line-height:1.02; letter-spacing:-2.7px; max-width:760px; }
+    h1 span { background:linear-gradient(95deg,#4ecbff 0%,#81eaff 48%,#ffc46b 100%); color:transparent; background-clip:text; -webkit-background-clip:text; }
+    .hero-copy { color:#b7c8da; font-size:16px; max-width:640px; line-height:1.8; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .btn-primary,.btn-outline { display:inline-flex; align-items:center; justify-content:center; gap:9px; border-radius:12px; padding:13px 19px; font-size:13px; font-weight:850; transition:.2s ease; }
+    .btn-primary { color:#061629; background:linear-gradient(110deg,var(--cyan),#8cecff); box-shadow:0 10px 28px rgba(57,213,246,.18); }
+    .btn-outline { color:#e8f4ff; border:1px solid rgba(220,239,255,.22); background:rgba(255,255,255,.04); }
+    .btn-primary:hover,.btn-outline:hover { transform:translateY(-2px); }
+    .hero-panel { border:1px solid rgba(172,220,255,.18); border-radius:26px; padding:25px; background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035)); box-shadow:0 24px 70px rgba(0,0,0,.2); }
+    .panel-top { display:flex;align-items:center;justify-content:space-between;color:#aec5dc;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase; }
+    .signal { display:flex;gap:5px; }
+    .signal i { width:6px;height:6px;border-radius:50%;background:#42d7ae;box-shadow:0 0 10px #42d7ae; }
+    .big-number { font-size:67px; letter-spacing:-4px; font-weight:900; margin:22px 0 0; line-height:1; }
+    .big-number small { font-size:26px;color:var(--cyan);letter-spacing:0; }
+    .panel-caption { color:#bdcfe0;font-size:13px;margin-top:10px; }
+    .panel-divider { height:1px;background:rgba(255,255,255,.13);margin:23px 0; }
+    .panel-stats { display:grid;grid-template-columns:1fr 1fr;gap:18px; }
+    .panel-stat strong { display:block;color:#fff;font-size:21px; }
+    .panel-stat span { color:#a9bdd2;font-size:11px; }
+    .trust-strip { background:white; border-bottom:1px solid var(--line); }
+    .trust-inner { display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:19px 0; }
+    .trust-item { display:flex;align-items:center;justify-content:center;gap:10px;color:#496078;font-size:12px;font-weight:750; }
+    .trust-item b { color:#1e8bd9;font-size:18px; }
+    .catalog { padding:76px 0 88px; }
+    .section-heading { text-align:center;max-width:700px;margin:0 auto 34px; }
+    .section-kicker { color:#168bd1;font-size:11px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase; }
+    h2 { color:var(--navy);font-size:clamp(29px,4vw,41px);letter-spacing:-1.3px;line-height:1.15;margin:10px 0 12px; }
+    .section-heading p { color:var(--muted);font-size:14px;margin:0; }
+    .tools { display:flex;align-items:center;justify-content:space-between;gap:14px;margin:34px 0 22px;flex-wrap:wrap; }
+    .search-wrap { flex:1;min-width:min(100%,280px);position:relative; }
+    .search-wrap svg { position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#7d91a6; }
+    .search-wrap input { width:100%;border:1px solid #dce6f0;border-radius:13px;background:white;padding:15px 16px 15px 46px;outline:none;color:var(--ink);box-shadow:0 4px 15px rgba(8,30,58,.035);font-size:13px; }
+    .search-wrap input:focus { border-color:#6abdf4;box-shadow:0 0 0 4px rgba(35,136,255,.09); }
+    .tool-actions { display:flex;gap:9px; }
+    .small-btn { border:1px solid #dce6f0;background:white;border-radius:11px;padding:12px 15px;color:#40556c;font-size:12px;font-weight:800;cursor:pointer; }
+    .small-btn:hover { border-color:#8ecdf4;color:#087fc2; }
+    .category-nav { display:flex;gap:8px;overflow-x:auto;padding:2px 1px 12px;scrollbar-width:thin; }
+    .category-chip { white-space:nowrap;border:1px solid #dfe8f1;background:white;border-radius:999px;padding:8px 12px;font-size:11px;color:#52677d;font-weight:750;cursor:pointer; }
+    .category-chip:hover,.category-chip.active { background:#eaf7ff;border-color:#9bd8f8;color:#087fc2; }
+    .results-line { display:flex;justify-content:space-between;align-items:center;color:#718198;font-size:12px;margin:12px 0 17px; }
+    .results-line strong { color:#1e3550; }
+    .category-list { display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start; }
+    .category-card { background:white;border:1px solid #e3ebf3;border-radius:17px;overflow:hidden;box-shadow:0 7px 24px rgba(10,34,60,.035);transition:border-color .2s,box-shadow .2s; }
+    .category-card:hover { border-color:#c7e5f7;box-shadow:0 12px 30px rgba(10,34,60,.07); }
+    .category-head { width:100%;display:flex;align-items:center;gap:13px;text-align:left;border:0;background:white;padding:18px;cursor:pointer;color:inherit; }
+    .cat-icon { width:43px;height:43px;display:grid;place-items:center;flex:none;border-radius:13px;background:linear-gradient(145deg,#eaf8ff,#f3f8ff);font-size:20px; }
+    .cat-title { flex:1;min-width:0; }
+    .cat-title strong { display:block;color:#182e46;font-size:13px;line-height:1.3; }
+    .cat-title span { display:block;color:#8291a3;font-size:10px;margin-top:4px; }
+    .cat-count { color:#168bd1;background:#eef8ff;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:850;white-space:nowrap; }
+    .chevron { color:#8ba0b4;font-size:17px;transition:transform .2s; }
+    .category-card.open .chevron { transform:rotate(180deg); }
+    .service-list { display:none;border-top:1px solid #edf1f5;padding:7px 14px 13px; }
+    .category-card.open .service-list { display:block; }
+    .service-row { padding:13px 4px;border-bottom:1px solid #f0f3f7; }
+    .service-row:last-child { border-bottom:0; }
+    .service-main { display:flex;align-items:flex-start;gap:10px; }
+    .service-number { color:#9aacbd;font-size:10px;font-weight:800;padding-top:2px;min-width:23px; }
+    .service-name { color:#20374f;font-size:12px;font-weight:800;line-height:1.4; }
+    .service-desc { color:#78899b;font-size:11px;margin:4px 0 10px 33px;line-height:1.55; }
+    .service-actions { display:flex;gap:7px;flex-wrap:wrap;margin-left:33px; }
+    .contact-link { display:inline-flex;align-items:center;gap:6px;border:1px solid #e2eaf2;border-radius:8px;padding:6px 9px;font-size:10px;font-weight:800;color:#52667c;background:#fff;transition:.18s; }
+    .contact-link svg { width:13px;height:13px; }
+    .contact-link.whatsapp:hover { color:#128a56;border-color:#9ad9bc;background:#f1fff7; }
+    .contact-link.telegram:hover { color:#168bc8;border-color:#a8d8f1;background:#f1faff; }
+    .contact-link.email:hover { color:#7654bb;border-color:#cfc1f1;background:#f8f5ff; }
+    .empty-state { display:none;text-align:center;padding:45px 20px;background:white;border:1px dashed #cbd9e7;border-radius:18px;color:#6e8195;grid-column:1/-1; }
+    .empty-state strong { display:block;color:#233a52;font-size:15px;margin-bottom:6px; }
+    .how { background:#07182c;color:white;padding:66px 0; }
+    .how-grid { display:grid;grid-template-columns:.9fr 1.1fr;gap:45px;align-items:center; }
+    .how h2 { color:white; }
+    .how p { color:#aebfd1;font-size:13px;line-height:1.8; }
+    .steps { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+    .step { border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);border-radius:15px;padding:17px; }
+    .step-num { color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:1px; }
+    .step strong { display:block;color:white;font-size:13px;margin:8px 0 5px; }
+    .step span { color:#9fb2c7;font-size:11px;line-height:1.6;display:block; }
+    .contact { padding:72px 0;background:#eef5fb; }
+    .contact-box { background:white;border:1px solid #e1eaf2;border-radius:24px;padding:38px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center; }
+    .contact-box h2 { margin-top:0;font-size:32px; }
+    .contact-box p { color:#6c7e91;font-size:13px;margin:0;max-width:620px; }
+    .contact-methods { display:flex;flex-direction:column;gap:9px;min-width:205px; }
+    .contact-methods a { display:flex;justify-content:center;align-items:center;gap:9px;padding:11px 14px;border-radius:10px;font-size:12px;font-weight:850; }
+    .contact-methods .wa { background:#e9fbf1;color:#10824f; }
+    .contact-methods .tg { background:#eaf6ff;color:#087cb7; }
+    .contact-methods .em { background:#f3efff;color:#6849ad; }
+    footer { background:#061326;color:#9db0c5;padding:27px 0; }
+    .footer-inner { display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap; }
+    .footer-brand { color:white;font-size:13px;font-weight:900;letter-spacing:1.8px; }
+    .footer-note { font-size:10px; }
+    .back-top { color:#b6dfff;font-size:11px;font-weight:800; }
+    @media (max-width:850px) {
+      .hero-grid { grid-template-columns:1fr;gap:34px; }
+      .hero-panel { max-width:460px; }
+      .category-list { grid-template-columns:1fr; }
+      .how-grid { grid-template-columns:1fr;gap:25px; }
+      .contact-box { grid-template-columns:1fr; }
+      .contact-methods { flex-direction:row;flex-wrap:wrap; }
+      .contact-methods a { flex:1;min-width:150px; }
+    }
+    @media (max-width:600px) {
+      .container { width:min(100% - 28px,1160px); }
+      .topbar { height:66px; }
+      .brand svg { width:39px;height:39px; }
+      .brand-name { font-size:14px; }
+      .brand-sub { font-size:8px;letter-spacing:1.5px; }
+      .nav-links a:not(.nav-cta) { display:none; }
+      .nav-cta { padding:9px 12px;font-size:11px; }
+      .hero { padding:62px 0 55px; }
+      h1 { font-size:43px;letter-spacing:-1.8px; }
+      .hero-copy { font-size:14px; }
+      .hero-panel { padding:21px; }
+      .trust-inner { grid-template-columns:1fr;gap:12px;padding:17px 0; }
+      .trust-item { justify-content:flex-start; }
+      .catalog { padding:55px 0 65px; }
+      .tools { align-items:stretch; }
+      .tool-actions { width:100%; }
+      .tool-actions button { flex:1; }
+      .category-head { padding:15px 13px;gap:10px; }
+      .cat-icon { width:39px;height:39px; }
+      .cat-title strong { font-size:12px; }
+      .contact-box { padding:25px 20px; }
+      .contact-box h2 { font-size:27px; }
+      .steps { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="SPARK Software House home">
+        <svg viewBox="0 0 100 100" role="img" aria-label="SPARK logo">
+          <defs>
+            <linearGradient id="sblue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#63e7ff"/><stop offset=".48" stop-color="#2388ff"/><stop offset="1" stop-color="#1556bb"/></linearGradient>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe18a"/><stop offset="1" stop-color="#f58a25"/></linearGradient>
+          </defs>
+          <path d="M73 22C63 12 45 10 31 17 17 24 16 41 29 49l29 14c8 4 7 12-1 16-10 5-24 1-32-6" fill="none" stroke="url(#sblue)" stroke-width="13" stroke-linecap="round"/>
+          <path d="M55 8 39 43h17l-8 30 29-43H59l10-22z" fill="url(#gold)" stroke="#ffcf68" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="79" cy="17" r="4" fill="#48cfff"/><rect x="86" y="27" width="6" height="6" rx="1.5" fill="#2388ff"/><rect x="76" y="34" width="4" height="4" rx="1" fill="#72dfff"/>
+        </svg>
+        <span><span class="brand-name">SPARK</span><span class="brand-sub" style="display:block">SOFTWARE HOUSE</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#how-it-works">How It Works</a>
+        <a class="nav-cta" href="#contact">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Remote Business & Technology Support</div>
+          <h1>One Team.<br><span>Many Solutions.</span></h1>
+          <p class="hero-copy">From software development to everyday business support, SPARK helps companies, stores, and growing teams get work done through reliable remote services.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#services">Explore Our Services <span aria-hidden="true">→</span></a>
+            <a class="btn-outline" href="#contact">Talk to Our Team</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="Catalog overview">
+          <div class="panel-top"><span>Service Directory</span><span class="signal"><i></i><i></i><i></i></span></div>
+          <div class="big-number">240</div>
+          <div class="panel-caption">Services organized into 20 main categories</div>
+          <div class="panel-divider"></div>
+          <div class="panel-stats">
+            <div class="panel-stat"><strong>20</strong><span>Main Categories</span></div>
+            <div class="panel-stat"><strong>Remote</strong><span>Flexible Collaboration</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-inner">
+        <div class="trust-item"><b>✦</b> Technology & Software</div>
+        <div class="trust-item"><b>✦</b> Business Operations Support</div>
+        <div class="trust-item"><b>✦</b> Remote Project Collaboration</div>
+      </div>
+    </div>
+
+    <section class="catalog" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">What We Do</div>
+          <h2>Explore Our Services</h2>
+          <p>Browse our service categories, search for a specific task, and contact SPARK directly about the service you need.</p>
+        </div>
+        <div class="tools">
+          <label class="search-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="serviceSearch" type="search" placeholder="Search services (e.g. website, data entry, bookkeeping)..." autocomplete="off" aria-label="Search services" />
+          </label>
+          <div class="tool-actions">
+            <button class="small-btn" id="expandAll" type="button">Expand All</button>
+            <button class="small-btn" id="collapseAll" type="button">Collapse All</button>
+          </div>
+        </div>
+        <div class="category-nav" id="categoryNav" aria-label="Filter by category"></div>
+        <div class="results-line"><span id="resultCount"><strong>240 services</strong> across 20 categories</span><span>Choose a service to contact us</span></div>
+        <div class="category-list" id="categoryList"></div>
+        <div class="empty-state" id="emptyState"><strong>No matching services found</strong>Try another search term or clear the search field.</div>
+      </div>
+    </section>
+
+    <section class="how" id="how-it-works">
+      <div class="container how-grid">
+        <div>
+          <div class="section-kicker">Simple & Direct</div>
+          <h2>How It Works</h2>
+          <p>Finding the right support should be easy. Select a service from the catalog and choose your preferred way to contact our team. Your message will include the service name automatically.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-num">STEP 01</div><strong>Browse Services</strong><span>Explore categories or search for the exact service you need.</span></div>
+          <div class="step"><div class="step-num">STEP 02</div><strong>Choose a Service</strong><span>Open the service card and select a contact method.</span></div>
+          <div class="step"><div class="step-num">STEP 03</div><strong>Send Your Inquiry</strong><span>WhatsApp, Telegram, or email opens with the service name included.</span></div>
+          <div class="step"><div class="step-num">STEP 04</div><strong>Discuss the Details</strong><span>Our team can discuss your requirements, scope, and next steps.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <div class="section-kicker">Let's Work Together</div>
+            <h2>Have a Project in Mind?</h2>
+            <p>Tell us what your business needs. Contact SPARK through your preferred channel and start a conversation with our team.</p>
+          </div>
+          <div class="contact-methods">
+            <a class="wa" href="https://wa.me/93706389056?text=Hello%20SPARK%2C%20I%20would%20like%20to%20discuss%20your%20services." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+            <a class="tg" href="https://t.me/+93700831223" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+            <a class="em" href="mailto:navidahmadmubariz@gmail.com?subject=Service%20Inquiry%20-%20SPARK">Email Us ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><div class="footer-brand">SPARK SOFTWARE HOUSE</div><div class="footer-note">Remote Business & Technology Support</div></div>
+      <div class="footer-note">© <span id="year"></span> SPARK Software House. All rights reserved.</div>
+      <a class="back-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "93706389056";
+    const TELEGRAM_PHONE = "93700831223";
+    const CONTACT_EMAIL = "navidahmadmubariz@gmail.com";
+
+    const categories = [
+      { name: "Software Development", icon: "💻", services: [
+        ["Custom Software Development", "Build tailored software based on a business's specific requirements."],
+        ["Business Management Systems", "Create systems to organize and manage business operations."],
+        ["Inventory Management Systems", "Build tools to track products, stock levels, and warehouse activity."],
+        ["Point of Sale (POS) Systems", "Develop sales and checkout systems for retail businesses."],
+        ["Customer Management Systems (CRM)", "Organize customer information, communication, and relationships."],
+        ["Employee Management Systems", "Manage employee records, attendance, and staff information."],
+        ["School Management Systems", "Create systems for school administration and academic operations."],
+        ["Appointment Booking Systems", "Build tools that let customers schedule appointments."],
+        ["Booking Management Systems", "Manage reservations, bookings, and related records."],
+        ["Invoice & Billing Systems", "Create tools for invoices, billing, and payment records."],
+        ["Accounting Software", "Develop software for organizing business accounts and transactions."],
+        ["Payroll Systems", "Build systems to calculate and manage employee payroll records."],
+        ["Project Management Systems", "Organize projects, milestones, responsibilities, and progress."],
+        ["Task Management Systems", "Create tools to assign, organize, and track daily tasks."],
+        ["Database Development", "Design and build structured databases for business information."],
+        ["API Development & Integration", "Connect applications and services through APIs."],
+        ["Software Maintenance", "Maintain, update, and improve existing software."],
+        ["Bug Fixing", "Identify and resolve software errors and technical issues."],
+        ["Software Testing", "Test software features and identify defects."],
+        ["Software Updates", "Update software and add improvements to existing features."]
+      ]},
+      { name: "Website Development", icon: "🌐", services: [
+        ["Business Website Development", "Build professional websites for companies and businesses."],
+        ["E-commerce Website Development", "Create websites for selling products and services online."],
+        ["Portfolio Website Development", "Showcase an individual or company's work and experience."],
+        ["Landing Page Development", "Build focused pages for products, campaigns, or services."],
+        ["Website Redesign", "Refresh the layout, appearance, and usability of an existing website."],
+        ["Website Maintenance", "Maintain websites and handle routine technical updates."],
+        ["Website Content Updates", "Update text, images, products, and other website content."],
+        ["Website Speed Optimization", "Improve website loading performance."],
+        ["Mobile Responsive Design", "Make websites work well on phones, tablets, and computers."],
+        ["Website Bug Fixing", "Find and fix website errors and display issues."],
+        ["WordPress Website Management", "Manage and update WordPress websites."],
+        ["Domain & Hosting Management", "Assist with domain and hosting setup and administration."],
+        ["Website Backup Management", "Set up and manage website backups."],
+        ["Website Migration", "Move a website between hosting environments or platforms."],
+        ["Website Forms Development", "Create contact, registration, and inquiry forms."]
+      ]},
+      { name: "Data Entry & Data Management", icon: "🗂️", services: [
+        ["General Data Entry", "Enter information into business systems and documents."],
+        ["Online Data Entry", "Enter information collected from approved online sources."],
+        ["Excel Data Entry", "Record and organize information in Microsoft Excel."],
+        ["Database Data Entry", "Enter records into databases and business platforms."],
+        ["Data Cleaning", "Identify and correct inaccurate, incomplete, or unnecessary data."],
+        ["Data Formatting", "Standardize the layout and structure of information."],
+        ["Data Conversion", "Convert information from one file format to another."],
+        ["Data Migration", "Transfer records from one system or database to another."],
+        ["Data Collection", "Collect information from specified and permitted sources."],
+        ["Data Verification", "Check records for accuracy and completeness."],
+        ["Data Deduplication", "Identify and remove duplicate records."],
+        ["PDF to Excel Conversion", "Transfer tabular information from PDF files into Excel."],
+        ["Image to Text Data Entry", "Transcribe readable information from images into digital text."],
+        ["Database Updating", "Update existing database records."],
+        ["Data Organization", "Sort, classify, and structure business information."],
+        ["Digital Record Keeping", "Maintain organized digital business records."],
+        ["Data Extraction", "Extract required information from files and approved sources."]
+      ]},
+      { name: "Virtual Assistant Services", icon: "🧑‍💼", services: [
+        ["General Virtual Assistance", "Handle agreed day-to-day tasks remotely."],
+        ["Email Management", "Organize inboxes, sort messages, and prepare routine replies."],
+        ["Calendar Management", "Organize calendars and maintain schedules."],
+        ["Appointment Scheduling", "Arrange appointments and coordinate suitable times."],
+        ["Online Research Assistance", "Research topics and gather information online."],
+        ["File Management", "Organize digital folders, files, and documents."],
+        ["Document Preparation", "Prepare business documents using supplied information."],
+        ["Meeting Coordination", "Help arrange meetings and share meeting details."],
+        ["Travel Research & Planning", "Research travel options and prepare draft itineraries."],
+        ["Daily Task Management", "Organize task lists and monitor agreed work items."],
+        ["Contact List Management", "Build and update business contact lists."],
+        ["Online Form Management", "Complete and organize online forms using supplied details."],
+        ["Internet Browsing Tasks", "Complete defined research and information-finding tasks online."],
+        ["Administrative Assistance", "Support routine remote office administration."],
+        ["Follow-up Management", "Track pending requests and prepare follow-up reminders."]
+      ]},
+      { name: "Administrative & Office Support", icon: "📋", services: [
+        ["Microsoft Word Document Preparation", "Create and format documents in Microsoft Word."],
+        ["Microsoft Excel Management", "Organize, update, and maintain Excel workbooks."],
+        ["Microsoft PowerPoint Presentations", "Prepare clear business presentations."],
+        ["PDF Editing & Formatting", "Arrange and format PDF documents."],
+        ["Document Formatting", "Apply consistent layouts and styles to documents."],
+        ["Report Preparation", "Prepare reports from information supplied by the client."],
+        ["Business Letter Preparation", "Format business letters and routine correspondence."],
+        ["Digital Filing", "Organize digital documents into structured folders."],
+        ["Document Transcription", "Convert supplied recordings or notes into written documents."],
+        ["Spreadsheet Creation", "Build spreadsheets for tracking and reporting."],
+        ["Form Filling", "Complete forms using information provided by the client."],
+        ["Document Conversion", "Convert documents between common file formats."],
+        ["Business Record Management", "Maintain organized business records and files."]
+      ]},
+      { name: "E-commerce & Online Store Management", icon: "🛒", services: [
+        ["Product Listing", "Add products to online stores and marketplaces."],
+        ["Product Uploading", "Upload product images, details, and specifications."],
+        ["Product Description Writing", "Write clear product descriptions from supplied details."],
+        ["Product Categorization", "Organize products into suitable store categories."],
+        ["Product Price Updating", "Update product prices based on client instructions."],
+        ["Product Image Management", "Organize and prepare product images for online listings."],
+        ["Order Processing", "Record and process incoming online orders."],
+        ["Order Tracking", "Update order statuses and track delivery information."],
+        ["Inventory Synchronization", "Help keep stock information consistent across connected systems."],
+        ["Online Store Administration", "Handle agreed routine tasks for an online store."],
+        ["Shopify Store Management", "Manage product and content updates in Shopify stores."],
+        ["WooCommerce Management", "Manage product and content updates in WooCommerce stores."],
+        ["Product Catalog Management", "Maintain structured product catalogs."],
+        ["Returns & Refund Records", "Record return and refund requests and their status."],
+        ["E-commerce Data Management", "Organize data used in online retail operations."]
+      ]},
+      { name: "Customer Support", icon: "💬", services: [
+        ["Email Customer Support", "Respond to customer emails using approved guidance."],
+        ["Live Chat Support", "Assist customers through website live-chat tools."],
+        ["Online Customer Assistance", "Provide routine help to customers through digital channels."],
+        ["Customer Inquiry Management", "Record, organize, and route customer questions."],
+        ["Customer Feedback Management", "Collect and organize customer feedback."],
+        ["Customer Complaint Recording", "Record customer complaints and track their status."],
+        ["Customer Database Updating", "Update customer details in approved systems."],
+        ["Customer Follow-up", "Follow up on customer requests using approved messages."],
+        ["Support Ticket Management", "Organize and update customer support tickets."],
+        ["FAQ Management", "Maintain frequently asked questions and approved answers."]
+      ]},
+      { name: "Social Media Management", icon: "📱", services: [
+        ["Facebook Page Management", "Maintain business Facebook pages and routine updates."],
+        ["Instagram Account Management", "Manage agreed Instagram account activities."],
+        ["LinkedIn Page Management", "Update company LinkedIn pages and information."],
+        ["TikTok Account Management", "Organize and publish approved TikTok content."],
+        ["Social Media Content Posting", "Publish client-approved posts and updates."],
+        ["Social Media Scheduling", "Schedule content for agreed publication dates."],
+        ["Comment Management", "Monitor and organize comments and responses."],
+        ["Social Media Inbox Management", "Organize incoming messages and inquiries."],
+        ["Social Media Research", "Research topics, trends, and relevant public pages."],
+        ["Social Media Performance Reports", "Prepare reports using available platform analytics."]
+      ]},
+      { name: "Digital Marketing", icon: "📣", services: [
+        ["Digital Marketing Assistance", "Support agreed digital marketing activities."],
+        ["SEO (Search Engine Optimization)", "Improve website structure and content for search visibility."],
+        ["Keyword Research", "Find and organize relevant search keywords."],
+        ["Competitor Research", "Review publicly available competitor information."],
+        ["Content Marketing", "Organize useful content to support business goals."],
+        ["Email Marketing", "Prepare and manage permission-based marketing emails."],
+        ["Email Campaign Management", "Organize email campaign content and schedules."],
+        ["Google Business Profile Management", "Update business information and posts on Google Business Profile."],
+        ["Advertising Campaign Assistance", "Assist with campaign setup and routine administration."],
+        ["Marketing Data Analysis", "Organize campaign data and summarize performance."]
+      ]},
+      { name: "Graphic Design & Creative Services", icon: "🎨", services: [
+        ["Logo Design", "Create logo concepts and business identity graphics."],
+        ["Business Card Design", "Design business cards for print or digital use."],
+        ["Social Media Post Design", "Create graphics for social media posts."],
+        ["Banner Design", "Design promotional and website banners."],
+        ["Flyer Design", "Create promotional flyers and advertising layouts."],
+        ["Brochure Design", "Design brochures introducing a business or its services."],
+        ["Product Image Editing", "Prepare and edit product images for online use."],
+        ["Photo Background Removal", "Remove or replace image backgrounds."],
+        ["Presentation Design", "Design consistent and professional presentations."],
+        ["Brand Identity Design", "Develop visual brand assets and style elements."]
+      ]},
+      { name: "Research & Lead Generation", icon: "🔎", services: [
+        ["Market Research", "Collect and organize information about a target market."],
+        ["Business Research", "Research companies and publicly available business information."],
+        ["Competitor Analysis", "Compare publicly available competitor products and services."],
+        ["Lead Generation", "Find potential business prospects using permitted sources."],
+        ["Business Contact Research", "Find publicly listed business contact details."],
+        ["Company List Building", "Build targeted lists of businesses based on client criteria."],
+        ["Prospect Research", "Research potential customers or business partners."],
+        ["Industry Research", "Gather information about specific industries."],
+        ["Product Research", "Research products, features, and public market information."],
+        ["Online Information Gathering", "Collect requested information from public online sources."],
+        ["Real Estate Market Research", "Research public real estate market information."],
+        ["Price Comparison Research", "Compare published prices across selected providers."],
+        ["Public Business Information Collection", "Organize publicly available business information."],
+        ["Survey Data Collection", "Collect and organize survey responses with authorization."],
+        ["Research Report Preparation", "Summarize findings in structured research reports."]
+      ]},
+      { name: "Bookkeeping & Financial Administration", icon: "🧾", services: [
+        ["Bookkeeping Assistance", "Record routine financial transactions using client-approved processes."],
+        ["Expense Tracking", "Record and categorize business expenses."],
+        ["Income Recording", "Organize income and sales records."],
+        ["Invoice Preparation", "Prepare invoices using details provided by the client."],
+        ["Payment Record Management", "Update payment records and payment statuses."],
+        ["Financial Spreadsheet Management", "Maintain spreadsheets for routine financial tracking."],
+        ["Accounts Receivable Records", "Organize records of amounts owed by customers."],
+        ["Accounts Payable Records", "Organize records of amounts the business owes."],
+        ["Financial Data Entry", "Enter financial information into approved systems."],
+        ["Monthly Expense Reports", "Prepare summaries of monthly expense records."],
+        ["Bank Statement Data Organization", "Organize transaction data from client-provided statements."],
+        ["Basic Financial Reporting", "Prepare basic reports from supplied financial records."]
+      ]},
+      { name: "Real Estate Support", icon: "🏠", services: [
+        ["Property Data Entry", "Enter property details into real estate systems."],
+        ["Property Listing Management", "Create and update property listings."],
+        ["Real Estate Lead Generation", "Research potential property buyers, sellers, or renters."],
+        ["Property Image Management", "Organize and prepare property photos."],
+        ["Property Description Writing", "Prepare property descriptions from supplied facts."],
+        ["Real Estate CRM Management", "Update contacts and activities in real estate CRM systems."],
+        ["Rental Record Management", "Organize rental property records and information."],
+        ["Property Research", "Research requested property information from permitted sources."],
+        ["Real Estate Spreadsheet Management", "Maintain property and transaction spreadsheets."],
+        ["Real Estate Administrative Assistance", "Provide remote administrative support to real estate teams."]
+      ]},
+      { name: "Content Writing & Management", icon: "✍️", services: [
+        ["Website Content Writing", "Write website text based on a client's business information."],
+        ["Blog Post Writing", "Prepare blog articles on agreed topics."],
+        ["Product Description Writing", "Write descriptions for products and online listings."],
+        ["Business Profile Writing", "Prepare company introductions and business profiles."],
+        ["Social Media Caption Writing", "Write captions for approved social media content."],
+        ["Email Content Writing", "Draft business and marketing email content."],
+        ["Content Editing", "Improve clarity, structure, and consistency of supplied content."],
+        ["Content Proofreading", "Check spelling, grammar, and punctuation."],
+        ["Content Uploading", "Upload approved content to websites and platforms."],
+        ["Content Organization", "Sort and maintain digital content libraries."]
+      ]},
+      { name: "Technical Support & IT Services", icon: "🛠️", services: [
+        ["Remote Technical Support", "Provide remote help for supported software and digital tools."],
+        ["Computer Software Installation", "Guide or assist with installing approved software."],
+        ["Software Configuration", "Configure software according to documented requirements."],
+        ["Basic Computer Troubleshooting", "Help investigate common computer software issues."],
+        ["Cloud File Management", "Organize files in supported cloud storage services."],
+        ["Google Workspace Administration", "Assist with routine Google Workspace administration."],
+        ["Microsoft 365 Administration", "Assist with routine Microsoft 365 administration."],
+        ["Website Security Maintenance", "Apply routine website security updates and checks."],
+        ["Backup & Recovery Assistance", "Assist with backup procedures and supported recovery tasks."],
+        ["Technical Documentation", "Prepare technical instructions and documentation."],
+        ["System Monitoring", "Check agreed system status indicators and report issues."],
+        ["User Account Administration", "Manage authorized user accounts and access settings."]
+      ]},
+      { name: "Human Resources Support", icon: "👥", services: [
+        ["Resume Data Entry", "Enter applicant information into recruitment systems."],
+        ["Resume Formatting", "Format resumes using information supplied by applicants."],
+        ["Job Posting Management", "Prepare and publish approved job advertisements."],
+        ["Applicant Tracking", "Organize applicant records and recruitment progress."],
+        ["Interview Scheduling", "Coordinate interview dates and calendar invitations."],
+        ["Employee Records Management", "Maintain authorized employee files and records."],
+        ["Recruitment Research", "Research candidate sources and recruitment information."],
+        ["Employee Onboarding Documentation", "Prepare routine onboarding forms and document checklists."]
+      ]},
+      { name: "Translation & Transcription", icon: "🌍", services: [
+        ["English Document Translation", "Translate general documents to or from English where qualified."],
+        ["Pashto Translation", "Translate general content to or from Pashto."],
+        ["Dari Translation", "Translate general content to or from Dari."],
+        ["Audio Transcription", "Convert clear audio recordings into written text."],
+        ["Video Transcription", "Transcribe spoken content from video files."],
+        ["Subtitle Preparation", "Prepare subtitles from supplied video and transcript material."],
+        ["Document Proofreading", "Review translated documents for clarity and consistency."],
+        ["Meeting Transcription", "Prepare written records from meeting recordings."]
+      ]},
+      { name: "Business Automation", icon: "⚙️", services: [
+        ["Workflow Automation", "Automate repetitive steps in agreed business workflows."],
+        ["Form Automation", "Automate form collection and data handling."],
+        ["Email Automation", "Set up automated email notifications and workflows."],
+        ["Spreadsheet Automation", "Automate repetitive spreadsheet operations."],
+        ["Report Automation", "Generate routine reports automatically from available data."],
+        ["Data Synchronization", "Keep selected data sources synchronized."],
+        ["API Integration", "Connect supported applications through APIs."],
+        ["No-Code Automation", "Build workflows with suitable no-code tools."],
+        ["CRM Automation", "Automate selected customer relationship management tasks."],
+        ["Business Process Optimization", "Review workflows and suggest practical improvements."]
+      ]},
+      { name: "Logistics & Operations Support", icon: "🚚", services: [
+        ["Shipment Data Entry", "Record shipment details in logistics systems."],
+        ["Delivery Tracking", "Monitor delivery status using available tracking information."],
+        ["Shipping Record Management", "Maintain shipping and dispatch records."],
+        ["Order Management", "Organize orders and update their progress."],
+        ["Supplier Database Management", "Maintain supplier contact and product records."],
+        ["Purchase Order Processing", "Prepare and update purchase order records."],
+        ["Warehouse Data Management", "Organize warehouse inventory information."],
+        ["Stock Reconciliation", "Compare stock records and flag differences."],
+        ["Operations Reporting", "Prepare reports about operational activities."],
+        ["Delivery Schedule Management", "Organize delivery schedules and related records."]
+      ]},
+      { name: "Quality Assurance & Business Reporting", icon: "📊", services: [
+        ["Website Quality Testing", "Check website pages and functions against agreed criteria."],
+        ["Software Functionality Testing", "Test software features and document results."],
+        ["Data Quality Checking", "Review data for missing, invalid, or inconsistent entries."],
+        ["Spreadsheet Auditing", "Check spreadsheet formulas, structure, and data consistency."],
+        ["Process Documentation", "Document repeatable business procedures."],
+        ["Business Performance Reporting", "Prepare business performance summaries from supplied data."],
+        ["KPI Tracking", "Track agreed key performance indicators."],
+        ["Dashboard Development", "Build dashboards to present business data."],
+        ["Monthly Business Reports", "Prepare recurring monthly business reports."],
+        ["Operational Data Analysis", "Review operational data and summarize useful patterns."]
+      ]}
+    ];
+
+    const whatsappIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 11.8a8.2 8.2 0 0 1-12.1 7.1L3 20l1.2-4.9A8.2 8.2 0 1 1 20.2 11.8Z"/><path d="M8.3 8.1c.4-.7.8-.6 1.1-.6.2 0 .4 0 .5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4 0 .7.5.8 1.2 1.5 2 1.9.3.2.5.2.7 0l.7-.8c.2-.2.4-.3.7-.2l1.6.8c.3.1.4.3.4.5 0 .3-.2 1-.7 1.3-.5.4-1.2.6-2 .4-1.1-.2-2.3-.9-3.5-2-1.1-1-1.9-2.3-2.1-3.3-.2-.9.1-1.7.5-2.1Z"/></svg>';
+    const telegramIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 3-7.2 18-3.8-7.1L3 10.2 21 3Z"/><path d="m10 13.9 4.2-4.1"/></svg>';
+    const emailIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>';
+
+    const categoryList = document.getElementById('categoryList');
+    const categoryNav = document.getElementById('categoryNav');
+    const searchInput = document.getElementById('serviceSearch');
+    const resultCount = document.getElementById('resultCount');
+    const emptyState = document.getElementById('emptyState');
+    let activeCategory = 'all';
+
+    function contactUrls(serviceName) {
+      const message = `Hello SPARK, I am interested in: ${serviceName}. I would like to discuss this service with your team.`;
+      const encoded = encodeURIComponent(message);
+      return {
+        whatsapp: `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`,
+        telegram: `https://t.me/+${TELEGRAM_PHONE}?text=${encoded}`,
+        email: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Service Inquiry - ' + serviceName)}&body=${encoded}`
+      };
+    }
+
+    function buildCategoryNav() {
+      categoryNav.innerHTML = '';
+      const all = document.createElement('button');
+      all.className = 'category-chip active'; all.type = 'button'; all.textContent = 'All Categories'; all.dataset.category = 'all';
+      categoryNav.appendChild(all);
+      categories.forEach((category, index) => {
+        const button = document.createElement('button');
+        button.className = 'category-chip'; button.type = 'button'; button.textContent = `${String(index + 1).padStart(2, '0')} · ${category.name}`;
+        button.dataset.category = String(index); categoryNav.appendChild(button);
+      });
+    }
+
+    function serviceMarkup(service, serviceNumber) {
+      const [name, description] = service;
+      const urls = contactUrls(name);
+      return `<article class="service-row" data-service="${escapeHtml(name.toLowerCase())} ${escapeHtml(description.toLowerCase())}">
+        <div class="service-main"><span class="service-number">${String(serviceNumber).padStart(3, '0')}</span><span class="service-name">${escapeHtml(name)}</span></div>
+        <p class="service-desc">${escapeHtml(description)}</p>
+        <div class="service-actions">
+          <a class="contact-link whatsapp" href="${urls.whatsapp}" target="_blank" rel="noopener noreferrer" aria-label="Discuss ${escapeHtml(name)} on WhatsApp">${whatsappIcon} WhatsApp</a>
+          <a class="contact-link telegram" href="${urls.telegram}" target="_blank" rel="noopener noreferrer" aria-label="Discuss ${escapeHtml(name)} on Telegram">${telegramIcon} Telegram</a>
+          <a class="contact-link email" href="${urls.email}" aria-label="Email SPARK about ${escapeHtml(name)}">${emailIcon} Email</a>
+        </div>
+      </article>`;
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    }
+
+    function renderCatalog() {
+      const query = searchInput.value.trim().toLowerCase();
+      categoryList.innerHTML = '';
+      let shownServices = 0;
+      let shownCategories = 0;
+      let globalNumber = 0;
+
+      categories.forEach((category, categoryIndex) => {
+        const matching = category.services.map((service, index) => ({service, originalIndex:index})).filter(item => {
+          const text = `${item.service[0]} ${item.service[1]} ${category.name}`.toLowerCase();
+          return (!query || text.includes(query)) && (activeCategory === 'all' || activeCategory === String(categoryIndex));
+        });
+        globalNumber += category.services.length;
+        if (!matching.length) return;
+        shownCategories++;
+        shownServices += matching.length;
+        const article = document.createElement('section');
+        article.className = 'category-card';
+        const shouldOpen = Boolean(query) || activeCategory === String(categoryIndex) || (activeCategory === 'all' && categoryIndex === 0);
+        if (shouldOpen) article.classList.add('open');
+        const visibleServices = matching.map(item => serviceMarkup(item.service, globalIndex(categoryIndex, item.originalIndex))).join('');
+        article.innerHTML = `<button class="category-head" type="button" aria-expanded="${shouldOpen}">
+          <span class="cat-icon">${category.icon}</span>
+          <span class="cat-title"><strong>${String(categoryIndex + 1).padStart(2, '0')}. ${escapeHtml(category.name)}</strong><span>${matching.length} ${matching.length === 1 ? 'service' : 'services'}</span></span>
+          <span class="cat-count">${matching.length} services</span><span class="chevron">⌄</span>
+        </button><div class="service-list">${visibleServices}</div>`;
+        article.querySelector('.category-head').addEventListener('click', () => {
+          article.classList.toggle('open');
+          article.querySelector('.category-head').setAttribute('aria-expanded', article.classList.contains('open'));
+        });
+        categoryList.appendChild(article);
+      });
+
+      const total = categories.reduce((sum, category) => sum + category.services.length, 0);
+      resultCount.innerHTML = `<strong>${shownServices} of ${total} services</strong> across ${shownCategories} ${shownCategories === 1 ? 'category' : 'categories'}`;
+      emptyState.style.display = shownServices ? 'none' : 'block';
+    }
+
+    function globalIndex(categoryIndex, serviceIndex) {
+      let count = serviceIndex;
+      for (let i = 0; i < categoryIndex; i++) count += categories[i].services.length;
+      return count + 1;
+    }
+
+    categoryNav.addEventListener('click', event => {
+      const button = event.target.closest('button[data-category]');
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      categoryNav.querySelectorAll('.category-chip').forEach(chip => chip.classList.toggle('active', chip === button));
+      renderCatalog();
+      document.getElementById('services').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    searchInput.addEventListener('input', renderCatalog);
+    document.getElementById('expandAll').addEventListener('click', () => {
+      categoryList.querySelectorAll('.category-card').forEach(card => {
+        card.classList.add('open'); card.querySelector('.category-head').setAttribute('aria-expanded','true');
+      });
+    });
+    document.getElementById('collapseAll').addEventListener('click', () => {
+      categoryList.querySelectorAll('.category-card').forEach(card => {
+        card.classList.remove('open'); card.querySelector('.category-head').setAttribute('aria-expanded','false');
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const serviceTotal = categories.reduce((sum, category) => sum + category.services.length, 0);
+    if (categories.length !== 20 || serviceTotal !== 240) {
+      console.error(`Catalog validation warning: ${categories.length} categories and ${serviceTotal} services.`);
+    }
+    buildCategoryNav();
+    renderCatalog();
+  </script>
+</body>
+</html>
